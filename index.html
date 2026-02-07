@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thư Mời Kỷ Yếu 08/02/2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:wght@400;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(45deg, #ffcce6, #ccf2ff, #ffe6cc);
+            background-size: 300% 300%;
+            animation: gradientBG 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* Hiệu ứng trái tim bay */
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.7);
+            pointer-events: none;
+            animation: floatUp linear infinite;
+            z-index: 1;
+        }
+        
+        @keyframes floatUp {
+            to {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 20;
+            width: 100%;
+            max-width: 900px;
+            padding: 30px;
+            perspective: 1000px;
+        }
+        
+        .envelope-wrapper {
+            position: relative;
+            width: 100%;
+            height: 500px;
+            cursor: pointer;
+            transition: transform 0.5s;
+        }
+        
+        .envelope {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 
+                0 25px 60px rgba(255, 105, 180, 0.3),
+                inset 0 0 30px rgba(255, 255, 255, 0.8);
+            overflow: hidden;
+            z-index: 10;
+            transition: all 1s ease;
+            transform-origin: center;
+        }
+        
+        .envelope-front {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #ffafcc 0%, #ff8fab 100%);
+            position: relative;
+        }
+        
+        .envelope-seal {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #ff477e 0%, #ff0a54 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 40px;
+            box-shadow: 
+                0 15px 35px rgba(255, 71, 126, 0.4),
+                inset 0 5px 15px rgba(255, 255, 255, 0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        .seal-icon {
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .envelope-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .envelope-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: rgba(255, 255, 255, 0.95);
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+        
+        .tear-instruction {
+            position: absolute;
+            bottom: 30px;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.4rem;
+            text-align: center;
+            width: 100%;
+            animation: blink 2s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .tear-instruction i {
+            margin-right: 10px;
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* Hiệu ứng xé thư */
+        .tear-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 20px,
+                rgba(255, 255, 255, 0.8) 20px,
+                rgba(255, 255, 255, 0.8) 40px
+            );
+            z-index: 15;
+            opacity: 0;
+            transition: opacity 0.5s;
+            pointer-events: none;
+        }
+        
+        /* Nội dung thư sau khi xé */
+        .letter-content {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff;
+            border-radius: 15px;
+            padding: 40px;
+            overflow-y: auto;
+            opacity: 0;
+            transform: scale(0.8) rotateY(-10deg);
+            transition: all 1.2s ease 0.3s;
+            z-index: 5;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+        
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px double #ff8fab;
+        }
+        
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ff477e;
+            margin-bottom: 10px;
+        }
+        
+        .letter-date {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #666;
+            letter-spacing: 3px;
+        }
+        
+        .letter-body {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 40px;
+        }
+        
+        .highlight-text {
+            color: #ff477e;
+            font-weight: bold;
+            font-size: 1.7rem;
+        }
+        
+        .event-details {
+            background: linear-gradient(to right, rgba(255, 175, 204, 0.1), rgba(255, 143, 171, 0.1));
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            border-left: 5px solid #ff8fab;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        
+        .detail-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ffafcc 0%, #ff8fab 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .participants-section {
+            margin: 40px 0;
+        }
+        
+        .participants-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: #ff477e;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .participants-title i {
+            margin-right: 15px;
+        }
+        
+        .participants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 15px;
+        }
+        
+        .participant-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .participant-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(255, 71, 126, 0.2);
+            border-color: #ff8fab;
+        }
+        
+        .participant-icon {
+            font-size: 2.2rem;
+            color: #ff477e;
+            margin-bottom: 15px;
+        }
+        
+        .participant-name {
+            font-size: 1.2rem;
+            color: #666;
+        }
+        
+        .closing-section {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 2px dashed #ff8fab;
+        }
+        
+        .closing-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.2rem;
+            color: #ff477e;
+            margin-bottom: 15px;
+        }
+        
+        .signature {
+            font-size: 1.5rem;
+            color: #888;
+            font-style: italic;
+        }
+        
+        /* Trạng thái khi xé thư */
+        .envelope-wrapper.torn .envelope {
+            transform: translateY(-100%) rotateX(90deg);
+            opacity: 0;
+        }
+        
+        .envelope-wrapper.torn .tear-line {
+            opacity: 1;
+            animation: tearAnimation 1.5s forwards;
+        }
+        
+        @keyframes tearAnimation {
+            0% { height: 8px; top: 50%; }
+            50% { height: 200px; top: 50%; }
+            100% { height: 0; top: 50%; opacity: 0; }
+        }
+        
+        .envelope-wrapper.torn .letter-content {
+            opacity: 1;
+            transform: scale(1) rotateY(0deg);
+        }
+        
+        /* Hiệu ứng mảnh thư bay */
+        .paper-piece {
+            position: absolute;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 30;
+            pointer-events: none;
+            opacity: 0;
+        }
+        
+        /* Nút đóng */
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #ffafcc 0%, #ff8fab 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 40;
+            box-shadow: 0 5px 15px rgba(255, 71, 126, 0.3);
+            transition: all 0.3s ease;
+            opacity: 0;
+        }
+        
+        .envelope-wrapper.torn .close-btn {
+            opacity: 1;
+            animation: fadeIn 0.5s ease 1.2s forwards;
+        }
+        
+        .close-btn:hover {
+            transform: rotate(90deg) scale(1.1);
+            background: linear-gradient(135deg, #ff8fab 0%, #ff477e 100%);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            .envelope-wrapper {
+                height: 450px;
+            }
+            
+            .envelope-title {
+                font-size: 3.5rem;
+            }
+            
+            .envelope-subtitle {
+                font-size: 1.8rem;
+            }
+            
+            .letter-title {
+                font-size: 3rem;
+            }
+            
+            .letter-body {
+                font-size: 1.3rem;
+            }
+            
+            .closing-text {
+                font-size: 2.5rem;
+            }
+            
+            .participants-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Container cho trái tim bay -->
+    <div id="floating-hearts"></div>
+    
+    <div class="container">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+            <div class="envelope">
+                <div class="envelope-front">
+                    <div class="envelope-seal">
+                        <i class="fas fa-heart seal-icon"></i>
+                    </div>
+                    
+                    <h1 class="envelope-title">Thư Mời</h1>
+                    <p class="envelope-subtitle">Kỷ Yếu 08/02/2026</p>
+                    
+                    <div class="tear-instruction">
+                        <i class="fas fa-hand-point-up"></i>
+                        Nhấn để xé thư mời
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tear-line" id="tearLine"></div>
+            
+            <div class="letter-content" id="letterContent">
+                <div class="letter-header">
+                    <h1 class="letter-title">Lời Mời Thân Ái</h1>
+                    <p class="letter-date">Chủ Nhật, 08/02/2026|A1_K64</p>
+                </div>
+                
+                <div class="letter-body">
+                    <p>Gửi đến những người bạn <span class="highlight-text">thân yêu nhất</span>,</p>
+                    <br>
+                    <p>Thời gian trôi qua thật nhanh, những ngày tháng học tập bên nhau sắp khép lại. Để lưu giữ những <span class="highlight-text">khoảnh khắc đẹp nhất</span> của tuổi thanh xuân, chúng ta hãy cùng nhau tham gia buổi chụp ảnh kỷ yếu thật ý nghĩa.</p>
+                    
+                    <div class="event-details">
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="far fa-clock"></i>
+                            </div>
+                            <div>
+                                <strong>Thời gian:</strong> 9:30 SÁNG CHỦ NHẬT
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <strong>Địa điểm:</strong> THPT Cẩm Phả - Nơi chúng ta đã gặp nhau
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-icon">
+                                <i class="fas fa-camera-retro"></i>
+                            </div>
+                            <div>
+                                <strong>Nội dung:</strong> Chụp ảnh kỷ yếu tại các góc trường đầy kỷ niệm
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="participants-section">
+                        <h2 class="participants-title">
+                            <i class="fas fa-users"></i> Cùng với những người bạn
+                        </h2>
+                        
+                        <div class="participants-grid">
+                            <div class="participant-card">
+                                <div class="participant-icon">
+                                    <i class="fas fa-user-graduate"></i>
+                                </div>
+                                <div class="participant-name">Toàn bộ lớp học</div>
+                            </div>
+                            
+                            <div class="participant-card">
+                                <div class="participant-icon">
+                                    <i class="fas fa-chalkboard-teacher"></i>
+                                </div>
+                                <div class="participant-name">Thầy cô giáo</div>
+                            </div>
+                            
+                            <div class="participant-card">
+                                <div class="participant-icon">
+                                    <i class="fas fa-user-friends"></i>
+                                </div>
+                                <div class="participant-name">Nhóm bạn thân</div>
+                            </div>
+                            
+                            <div class="participant-card">
+                                <div class="participant-icon">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="participant-name">Hội anh em siêu nhân</div>
+                            </div>
+                            
+                            <div class="participant-card">
+                                <div class="participant-icon">
+                                    <i class="fas fa-laugh"></i>
+                                </div>
+                                <div class="participant-name">Nhóm hài hước</div>
+                            </div>
+                            
+                            <div class="participant-card">
+                                <div class="participant-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="participant-name">Đôi bạn tri kỷ</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <p>Hãy mang theo nụ cười tươi nhất, tinh thần thoải mái nhất và những bộ trang phục đẹp nhất để cùng nhau tạo nên những bức ảnh kỷ yếu <span class="highlight-text">tuyệt vời nhất</span>!</p>
+                </div>
+                
+                <div class="closing-section">
+                    <p class="closing-text">Trân trọng mời bạn tham gia!</p>
+                    <p class="signature">- Những người bạn luôn nhớ về bạn -</p>
+                </div>
+            </div>
+            
+            <div class="close-btn" id="closeBtn">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tạo trái tim bay
+        function createFloatingHearts() {
+            const container = document.getElementById('floating-hearts');
+            const heartCount = 20;
+            
+            for (let i = 0; i < heartCount; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = '❤';
+                    
+                    // Kích thước ngẫu nhiên
+                    const size = Math.random() * 25 + 15;
+                    heart.style.fontSize = `${size}px`;
+                    
+                    // Màu sắc ngẫu nhiên
+                    const colors = ['#ff6b9d', '#ff9ec0', '#ff4081', '#ff8ab4', '#ff477e'];
+                    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    // Vị trí ngẫu nhiên
+                    heart.style.left = `${Math.random() * 100}vw`;
+                    heart.style.bottom = '-50px';
+                    
+                    // Tốc độ bay ngẫu nhiên
+                    const duration = Math.random() * 10 + 10;
+                    heart.style.animationDuration = `${duration}s`;
+                    
+                    // Độ trễ ngẫu nhiên
+                    const delay = Math.random() * 5;
+                    heart.style.animationDelay = `${delay}s`;
+                    
+                    container.appendChild(heart);
+                    
+                    // Xóa trái tim sau khi hoàn thành animation
+                    setTimeout(() => {
+                        heart.remove();
+                    }, (duration + delay) * 1000);
+                }, i * 300);
+            }
+        }
+        
+        // Tạo mảnh thư bay
+        function createPaperPieces(x, y) {
+            const piecesCount = 8;
+            const colors = ['#fff', '#f8f8f8', '#f0f0f0', '#e8e8e8'];
+            
+            for (let i = 0; i < piecesCount; i++) {
+                const piece = document.createElement('div');
+                piece.classList.add('paper-piece');
+                
+                // Kích thước ngẫu nhiên
+                const size = Math.random() * 40 + 20;
+                piece.style.width = `${size}px`;
+                piece.style.height = `${size}px`;
+                
+                // Màu sắc ngẫu nhiên
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // Vị trí bắt đầu
+                piece.style.left = `${x}px`;
+                piece.style.top = `${y}px`;
+                
+                // Góc xoay ngẫu nhiên
+                const rotation = Math.random() * 360;
+                piece.style.transform = `rotate(${rotation}deg)`;
+                
+                document.body.appendChild(piece);
+                
+                // Animation bay
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 300 + 200;
+                const targetX = x + Math.cos(angle) * distance;
+                const targetY = y + Math.sin(angle) * distance;
+                
+                // Hiệu ứng bay
+                piece.animate([
+                    { 
+                        opacity: 1,
+                        transform: `translate(0, 0) rotate(${rotation}deg)`
+                    },
+                    { 
+                        opacity: 0,
+                        transform: `translate(${targetX - x}px, ${targetY - y}px) rotate(${rotation + 360}deg)`
+                    }
+                ], {
+                    duration: Math.random() * 1000 + 1000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Xóa mảnh thư sau animation
+                setTimeout(() => {
+                    piece.remove();
+                }, 2000);
+            }
+        }
+        
+        // Xử lý xé thư
+        const envelopeWrapper = document.getElementById('envelopeWrapper');
+        const tearLine = document.getElementById('tearLine');
+        const letterContent = document.getElementById('letterContent');
+        const closeBtn = document.getElementById('closeBtn');
+        
+        let isTorn = false;
+        
+        envelopeWrapper.addEventListener('click', function(e) {
+            if (!isTorn) {
+                isTorn = true;
+                
+                // Thêm class để kích hoạt hiệu ứng
+                envelopeWrapper.classList.add('torn');
+                
+                // Lấy vị trí click để tạo mảnh thư bay
+                const rect = envelopeWrapper.getBoundingClientRect();
+                const clickX = e.clientX - rect.left;
+                const clickY = e.clientY - rect.top;
+                
+                // Tạo mảnh thư bay
+                setTimeout(() => {
+                    createPaperPieces(clickX + rect.left, clickY + rect.top);
+                }, 300);
+                
+                // Âm thanh xé giấy (giả lập)
+                const tearSound = new Audio();
+                tearSound.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEAQB8AAEAfAAABAAgAZGF0YQ...";
+            }
+        });
+        
+        // Xử lý đóng thư
+        closeBtn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            
+            if (isTorn) {
+                isTorn = false;
+                envelopeWrapper.classList.remove('torn');
+                
+                // Reset các phần tử
+                tearLine.style.opacity = '0';
+                tearLine.style.animation = 'none';
+                
+                // Reset animation sau một khoảng thời gian
+                setTimeout(() => {
+                    tearLine.style.animation = '';
+                }, 10);
+            }
+        });
+        
+        // Ngăn sự kiện click lan ra khi click vào thư đã mở
+        letterContent.addEventListener('click', function(e) {
+            e.stopPropagation();
+        });
+        
+        // Tạo hiệu ứng trái tim khi load trang
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingHearts();
+            
+            // Tạo thêm trái tim mỗi 8 giây
+            setInterval(() => {
+                createFloatingHearts();
+            }, 8000);
+            
+            // Hiệu ứng cho các thẻ participant
+            const participantCards = document.querySelectorAll('.participant-card');
+            participantCards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-10px) scale(1.05)';
+                    this.style.boxShadow = '0 15px 30px rgba(255, 71, 126, 0.25)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    if (!isTorn) {
+                        this.style.transform = 'translateY(0) scale(1)';
+                        this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.05)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
